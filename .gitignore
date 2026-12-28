@@ -3,3 +3,5 @@ server.err
 nohup.out
 __pycache__/
 .DS_Store
+demo-cards.json
+seed_demo.py

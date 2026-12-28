@@ -20,9 +20,9 @@ class T(unittest.TestCase):
         self.assertEqual([self.names(x) for x in r], [["Paused"], ["At Risk"], [s.BAU], []])
     def test_reviews(self):
         item = lambda n: {"id": n, "name": n, "state": "incomplete"}
-        r = s.reviews([{"id": "c", "name": "Checklist", "checkItems": [item("29 Dec - Test"), item("Research"), item("1080 x 1350_Template")]},
+        r = s.reviews([{"id": "c", "name": "Checklist", "checkItems": [item("29 Dec - Test"), item("5 Jan 2027 - Next"), item("Research"), item("1080 x 1350_Template")]},
                        {"id": "d", "name": "18 Dec | Internal Review", "checkItems": [item("2 Dec - no")]}])
-        self.assertEqual([x["name"] for x in r], ["29 Dec | Test", "18 Dec | Internal Review"])
+        self.assertEqual([x["name"] for x in r], ["29 Dec | Test", "5 Jan 2027 | Next", "18 Dec | Internal Review"])
     def test_blocker(self):
         r = s.cards(board([card("1", "Doing", desc="Hi\n**Blocker:** logo pack")]), CFG)
         self.assertEqual(r[0]["note"], "logo pack")

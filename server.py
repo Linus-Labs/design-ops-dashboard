@@ -15,7 +15,7 @@ PORT = 8797
 HEALTH = ["On Track", "At Risk", "Delayed", "Paused", "Pending Feedback", "To Follow-up"]
 BAU = "Recurring / BAU"
 # "29 Dec - Test out Figma Weave" (how the team writes checklist lines) or "29 Dec | Test"
-DATED = re.compile(r"(?i)^\s*(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*(?:\||-|\u2013|:)\s*(\S.*)$")
+DATED = re.compile(r"(?i)^\s*(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+(\d{4}))?\s*(?:\||-|\u2013|:)\s*(\S.*)$")
 
 
 def settings():
@@ -48,7 +48,7 @@ def initials(name):
 def dated(text):
     m = DATED.match(text)
     if m:
-        return f"{int(m[1])} {m[2][:3].title()} | {m[3].strip()}"
+        return f"{int(m[1])} {m[2][:3].title()}{' ' + m[3] if m[3] else ''} | {m[4].strip()}"
 
 
 def reviews(checklists):
@@ -103,8 +103,18 @@ CHANGES = [
     # whether the card has its own start date; whether it carries the Client Project label
     ('id:e.id,owner:e.owner,', 'id:e.id,note:e.note,owner:own(e.owner),noStart:!e.start,client:a.includes("Client Project"),seen:xe-ra(e.dateLastActivity),'),
     ('function jI(e){', 'function own(o){let n=window.TEAM.ids.indexOf(o);return o&&n<0&&location.reload(),n}function jI(e){'),
-    # "31 Dec" read on 1 January is yesterday, not next December
-    ('<o-30&&(f++,r=d()),', '<o-30?(f++,r=d()):(r-Gn)/864e5>o+334&&(f--,r=d()),'),
+    # the year of a date in a name: the year written there, else the year that puts it nearest the card's own
+    # Trello due date, else the team's rule (30 days past means next year; "31 Dec" read on 1 January is yesterday)
+    ('function ag(e,a=new Date){', 'function ag(e,a=new Date,ref=null){'),
+    (r'([A-Za-z]{3,9})\s*\|\s*(.+?)\s*$/.exec(e);if(!t||!t[3].trim())', r'([A-Za-z]{3,9})(?:\s+(\d{4}))?\s*\|\s*(.+?)\s*$/.exec(e);if(!t||!t[4].trim())'),
+    ('title:t[3].trim()', 'title:t[4].trim()'),
+    ('let f=new Date(Gn+o*864e5).getUTCFullYear()', 'let f=t[3]?+t[3]:new Date(Gn+(ref??o)*864e5).getUTCFullYear()'),
+    ('return(r-Gn)/864e5<o-30&&(f++,r=d()),', 'let lo=ref==null?o-30:ref-183,hi=ref==null?o+334:ref+183;return t[3]||((r-Gn)/864e5<lo?(f++,r=d()):(r-Gn)/864e5>hi&&(f--,r=d())),'),
+    ('let t=ag(e.name,a),l=', 'let t=ag(e.name,a,e.due?ra(e.due):null),l='),
+    ('let o=ag(u.name,a);', 'let o=ag(u.name,a,t?ra(t.dueAt):e.due?ra(e.due):null);'),
+    # a date in another year says its year
+    ('toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"})',
+     'toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",...(new Date(Date.UTC(2026,11,e)).getUTCFullYear()!==new Date(Date.UTC(2026,11,xe)).getUTCFullYear()&&{year:"numeric"})})'),
     # a card with no start date says TBD instead of repeating its deadline
     ('Pe(I.start)', 'Pe(I.noStart?null:I.start)'),
     ('Pe(D.start)', 'Pe(D.noStart?null:D.start)'),

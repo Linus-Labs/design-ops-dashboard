@@ -10,9 +10,9 @@ export const SETTINGS = {
 type Any = any;
 
 export function dated(text: string): string | null {
-  const m = /^\s*(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s*(?:\||-|\u2013|:)\s*(\S.*)$/i.exec(text);
+  const m = /^\s*(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+(\d{4}))?\s*(?:\||-|\u2013|:)\s*(\S.*)$/i.exec(text);
   if (!m) return null;
-  return `${Number(m[1])} ${m[2][0].toUpperCase()}${m[2].slice(1, 3).toLowerCase()} | ${m[3].trim()}`;
+  return `${Number(m[1])} ${m[2][0].toUpperCase()}${m[2].slice(1, 3).toLowerCase()}${m[3] ? " " + m[3] : ""} | ${m[4].trim()}`;
 }
 
 // A checklist with a date in its name counts as one review. Otherwise each dated line counts.
