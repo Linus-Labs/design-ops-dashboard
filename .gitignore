@@ -1,0 +1,5 @@
+settings.json
+server.err
+nohup.out
+__pycache__/
+.DS_Store

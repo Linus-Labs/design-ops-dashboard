@@ -1,0 +1,37 @@
+<style>
+.gate{position:fixed;inset:0;background:#f8fafc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
+.gate[hidden],.gate [hidden]{display:none}
+.gateCard{width:100%;max-width:380px;background:#fff;border:1px solid #cbd5e1;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;color:#0f172a;font-size:14px}
+.gateStep,.gateStep form{display:flex;flex-direction:column;gap:10px}
+.gateCard h1{font-size:20px;font-weight:700}
+.gateCard p{color:#475569}
+.gateCard label{font-weight:600}
+.gateCard input{width:100%;height:42px;border:1px solid #64748b;border-radius:8px;padding:0 12px;font-size:16px;background:#fff;color:#0f172a}
+.gateCard input:focus-visible,.gateCard button:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+.gateCard button{height:42px;border-radius:8px;font-weight:600;background:#1d4ed8;color:#fff}
+.gateCard button.plain{background:#fff;color:#0f172a;border:1px solid #cbd5e1}
+.gateCard img{width:180px;height:180px;align-self:center}
+.gateSecret{font-size:12px;word-break:break-all}
+.gateError{color:#b91c1c;min-height:21px}
+.account{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+.account button{font-size:13px;color:#1d4ed8;text-decoration:underline;padding:4px 0;min-height:24px}
+</style>
+<div class="gate" id="gate"><div class="gateCard">
+<h1>Design dashboard</h1>
+<div class="gateStep" id="step-wait"><p>Opening…</p></div>
+<div class="gateStep" id="step-login" hidden><p>Sign in with your email and password.</p><form id="form-login">
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button></form></div>
+<div class="gateStep" id="step-enroll" hidden><p>First time only. Open Google Authenticator or Microsoft Authenticator on your phone, add an account and scan this code. Then type the 6 numbers it shows.</p>
+<img id="qr" alt="Code to scan with the authenticator app"><p class="gateSecret">Cannot scan? Type this key into the app: <span id="secret"></span></p><form id="form-enroll">
+<label for="code1">6-digit code</label><input id="code1" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button type="submit">Confirm</button><button type="button" class="plain other">Use another login</button></form></div>
+<div class="gateStep" id="step-code" hidden><p>Type the 6 numbers from your authenticator app.</p><form id="form-code">
+<label for="code2">6-digit code</label><input id="code2" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button type="submit">Continue</button><button type="button" class="plain other">Use another login</button></form></div>
+<div class="gateStep" id="step-newpass" hidden><p id="newpass-note"></p><form id="form-newpass">
+<label for="newpass1">New password</label><input id="newpass1" type="password" autocomplete="new-password" minlength="10" required>
+<label for="newpass2">Type it again</label><input id="newpass2" type="password" autocomplete="new-password" minlength="10" required>
+<button type="submit">Save new password</button><button type="button" class="plain" id="newpass-cancel">Cancel</button></form></div>
+<div class="gateStep" id="step-retry" hidden><button type="button" id="retry">Try again</button></div>
+<div class="gateError" id="gate-error" role="alert"></div>
+</div></div>
