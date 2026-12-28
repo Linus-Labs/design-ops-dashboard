@@ -114,7 +114,7 @@ CHANGES = [
     ('let o=ag(u.name,a);', 'let o=ag(u.name,a,t?ra(t.dueAt):e.due?ra(e.due):null);'),
     # a date in another year says its year
     ('toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short"})',
-     'toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",...(new Date(Date.UTC(2026,11,e)).getUTCFullYear()!==new Date(Date.UTC(2026,11,xe)).getUTCFullYear()&&{year:"numeric"})})'),
+     'toLocaleDateString("en-GB",{timeZone:"UTC",day:"numeric",month:"short",...(new Date(Date.UTC(2026,11,e)).getUTCFullYear()!==new Date(Date.UTC(2026,11,xe)).getUTCFullYear()&&{year:"2-digit"})})'),
     # a card with no start date says TBD instead of repeating its deadline
     ('Pe(I.start)', 'Pe(I.noStart?null:I.start)'),
     ('Pe(D.start)', 'Pe(D.noStart?null:D.start)'),
@@ -139,6 +139,8 @@ CSS = """<style>
 .stage.s-1 i{background:#64748b}.bar-1{background-color:#64748b;color:#fff}
 .person3,.person6{background:#fef3c7;color:#92400e}.person4,.person7{background:#ffe4e6;color:#9f1239}.person5{background:#e2e8f0;color:#334155}
 .bar3,.bar6{background-color:#b45309}.bar4,.bar7{background-color:#be123c}.bar5{background-color:#475569}
+.line>.project{min-width:0;padding-right:10px}.line>.project>span:last-child{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+td:nth-child(2){white-space:normal;min-width:130px}td:first-child .project>span:last-child{white-space:normal;max-width:210px}
 </style>"""
 
 
