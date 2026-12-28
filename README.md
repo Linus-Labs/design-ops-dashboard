@@ -11,4 +11,4 @@ The design team's own page, showing their Trello board live, behind a sign-in. B
 
 The page reads Trello every 30 seconds while it is in view.
 No secrets here. Function secrets on Supabase project `design-ops-dashboard`: TRELLO_KEY, TRELLO_READ_TOKEN (read only), TRELLO_BOARD, LEAVE_OUT.
-To move to another board: change TRELLO_BOARD. To add a person: make a login on that project; sign-up is closed.
+To move to another board: change TRELLO_BOARD. To add a person: `make_login.py`; sign-up is closed.
