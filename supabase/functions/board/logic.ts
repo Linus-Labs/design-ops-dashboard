@@ -1,10 +1,11 @@
 // Turns a Trello board into what the design team's page expects. Same rules as server.py, which runs on the Mac.
 export const HEALTH = ["On Track", "At Risk", "Delayed", "Paused", "Pending Feedback", "To Follow-up"];
 export const BAU = "Recurring / BAU";
+// Each column is known by its Trello id, so the team can rename it. The name also works, for a new board.
 export const SETTINGS = {
-  finished: ["Completed"],
-  recurring: ["Recurring Tasks"],
-  healthFromList: { "Pending/KIV": "Paused" } as Record<string, string>,
+  finished: ["Completed", "6b2b996e7335a5a463a9156c"],
+  recurring: ["Recurring Tasks", "6b2b995e8c81fba2eed5da7c"],
+  healthFromList: { "Pending/KIV": "Paused", "6b2b9963f8793e73839dccb5": "Paused" } as Record<string, string>,
 };
 // deno-lint-ignore no-explicit-any
 type Any = any;
@@ -38,10 +39,11 @@ export function shape(board: Any, leaveOut: string[]) {
   const cards: Any[] = [];
   for (const c of board.cards) {
     const l = lists.get(c.idList) ?? { name: "Unknown list", closed: false };
-    if (l.closed || c.dueComplete || SETTINGS.finished.includes(l.name)) continue;
+    if (l.closed || c.dueComplete || [l.name, l.id].some((x) => SETTINGS.finished.includes(x))) continue;
     const labels: string[] = c.labels.map((x: Any) => x.name).filter(Boolean);
-    if (SETTINGS.recurring.includes(l.name) && !labels.includes(BAU)) labels.push(BAU);
-    if (!labels.some((x) => HEALTH.includes(x)) && SETTINGS.healthFromList[l.name]) labels.push(SETTINGS.healthFromList[l.name]);
+    if ([l.name, l.id].some((x) => SETTINGS.recurring.includes(x)) && !labels.includes(BAU)) labels.push(BAU);
+    const health = SETTINGS.healthFromList[l.id] ?? SETTINGS.healthFromList[l.name];
+    if (health && !labels.some((x) => HEALTH.includes(x))) labels.push(health);
     const blocker = /^[ \t*_#-]*blocker[ \t*_]*:[ \t*_]*([^\s*_].*)$/im.exec(c.desc ?? "");
     cards.push({
       id: cards.length, name: c.name, stageName: l.name, owner: c.idMembers.find((m: string) => who.has(m)) ?? null,

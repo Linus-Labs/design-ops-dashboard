@@ -75,13 +75,14 @@ def cards(board, cfg):
     out = []
     for c in board["cards"]:
         l = lists.get(c["idList"], {"name": "Unknown list", "closed": False})
-        if l["closed"] or c["dueComplete"] or l["name"] in cfg["finished_lists"]:
+        if l["closed"] or c["dueComplete"] or {l["name"], l.get("id")} & set(cfg["finished_lists"]):
             continue
         labels = [x["name"] for x in c["labels"] if x["name"]]
-        if l["name"] in cfg["recurring_lists"] and BAU not in labels:
+        if {l["name"], l.get("id")} & set(cfg["recurring_lists"]) and BAU not in labels:
             labels.append(BAU)
-        if not set(labels) & set(HEALTH) and l["name"] in cfg["health_from_list"]:
-            labels.append(cfg["health_from_list"][l["name"]])
+        health = cfg["health_from_list"].get(l.get("id")) or cfg["health_from_list"].get(l["name"])
+        if health and not set(labels) & set(HEALTH):
+            labels.append(health)
         blocker = re.search(r"(?im)^[ \t*_#-]*blocker[ \t*_]*:[ \t*_]*([^\s*_].*)$", c["desc"] or "")
         out.append({
             "id": len(out), "name": c["name"], "stageName": l["name"],
